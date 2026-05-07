@@ -1,0 +1,13 @@
+// Barrel export — todos los módulos de API
+export * from './client'
+export * from './spotMarket'
+export * from './futures'
+export * from './account'
+export * from './wallet'
+export * from './margin'
+export * from './earn'
+export * from './convert'
+export * from './loan'
+export * from './algo'
+export * from './options'
+export * from './misc'

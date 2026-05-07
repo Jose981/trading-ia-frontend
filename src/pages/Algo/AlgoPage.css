@@ -1,0 +1,198 @@
+.algo-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-5);
+}
+
+/* ── Tabs ── */
+.algo-page__tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-md);
+  padding: var(--space-2);
+}
+
+.algo-page__tab {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.algo-page__tab:hover { color: var(--text-secondary); background: var(--bg-elevated); }
+.algo-page__tab.active { color: var(--text-accent); background: var(--accent-glow); }
+
+.algo-page__tab-spacer { flex: 1; }
+
+.algo-page__toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: var(--space-2) var(--space-3);
+}
+
+.algo-page__toggle input { accent-color: var(--accent-primary); cursor: pointer; }
+
+/* ── Table ── */
+.algo-page__table-wrapper {
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  overflow: auto;
+}
+
+.algo-page__table {
+  width: 100%;
+  min-width: 700px;
+}
+
+.algo-page__table th {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-muted);
+  text-align: left;
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.algo-page__row td {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-secondary);
+  vertical-align: middle;
+}
+
+.algo-page__row:hover td { background: var(--bg-elevated); }
+
+.algo-page__sub-row td {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-secondary);
+  background: var(--bg-primary);
+}
+
+.algo-page__sub-label { color: var(--text-muted) !important; }
+
+.algo-page__symbol {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.algo-page__symbol-name {
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+.algo-page__side-badge {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+}
+
+.algo-page__side-badge.buy  { background: rgba(34,197,94,0.12); color: var(--text-success); }
+.algo-page__side-badge.sell { background: rgba(239,68,68,0.12); color: var(--text-danger); }
+
+.algo-page__type-badge {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-accent);
+  background: var(--accent-glow);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+/* ── Progress bar ── */
+.algo-page__progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.algo-page__progress {
+  position: relative;
+  height: 8px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-full);
+  overflow: visible;
+  flex: 1;
+}
+
+.algo-page__progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  border-radius: var(--radius-full);
+  transition: width 0.4s ease;
+}
+
+.algo-page__progress-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  min-width: 32px;
+  text-align: right;
+}
+
+/* ── Status ── */
+.algo-page__status {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+}
+
+.algo-page__status.running,
+.algo-page__status.executing  { color: var(--text-success); background: rgba(34,197,94,0.1); }
+.algo-page__status.cancelled,
+.algo-page__status.canceled    { color: var(--text-muted); background: var(--bg-elevated); }
+.algo-page__status.finished   { color: var(--text-accent); background: var(--accent-glow); }
+
+/* ── Mono / Muted ── */
+.mono { font-family: var(--font-mono); }
+.muted { font-size: var(--font-size-xs); color: var(--text-muted); }
+
+/* ── Loading / Empty ── */
+.algo-page__loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-12);
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.algo-page__empty {
+  text-align: center;
+  padding: var(--space-10) !important;
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* ── Spin ── */
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }

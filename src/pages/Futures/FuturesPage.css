@@ -1,0 +1,176 @@
+.futures-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  min-height: 100%;
+}
+
+/* ── Pair selector ── */
+.futures-page__pairs {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.futures-page__pair-btn {
+  padding: var(--space-1) var(--space-4);
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.futures-page__pair-btn:hover {
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+}
+
+.futures-page__pair-btn.active {
+  background: var(--accent-glow);
+  border-color: var(--accent-primary);
+  color: var(--text-accent);
+}
+
+/* ── Metrics grid ── */
+.futures-page__metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: var(--space-4);
+}
+
+.futures-page__metric-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  transition: border-color var(--transition-fast);
+}
+
+.futures-page__metric-card:hover {
+  border-color: var(--border-accent);
+}
+
+.futures-page__metric-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.futures-page__metric-icon {
+  color: var(--text-muted);
+}
+
+.futures-page__metric-label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-muted);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+.futures-page__metric-value {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+}
+
+.futures-page__metric-value.positive { color: var(--text-success); }
+.futures-page__metric-value.negative { color: var(--text-danger); }
+
+.futures-page__metric-sub {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+
+/* ── Long/Short bar ── */
+.futures-page__ls-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.futures-page__ls-bar {
+  display: flex;
+  height: 28px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.futures-page__ls-long {
+  background: rgba(34, 197, 94, 0.25);
+  color: var(--text-success);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 var(--space-2);
+  min-width: 50px;
+  border-right: 2px solid var(--bg-primary);
+}
+
+.futures-page__ls-short {
+  background: rgba(239, 68, 68, 0.2);
+  color: var(--text-danger);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 var(--space-2);
+  flex: 1;
+}
+
+/* ── Chart wrapper ── */
+.futures-page__chart-wrapper {
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.futures-page__chart-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.futures-page__chart-title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+.futures-page__chart-badge {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-accent);
+  background: var(--accent-glow);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-full);
+  padding: 2px var(--space-2);
+}
+
+/* ── Spin ── */
+.spin {
+  animation: spin 1s linear infinite;
+  color: var(--text-muted);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}

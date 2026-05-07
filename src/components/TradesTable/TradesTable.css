@@ -1,0 +1,203 @@
+.trades-table {
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  flex-shrink: 0;
+  max-height: 220px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header ── */
+.trades-table__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.trades-table__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-secondary);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+.trades-table__count {
+  background: var(--accent-glow);
+  color: var(--text-accent);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  padding: 1px var(--space-2);
+}
+
+/* ── Table ── */
+.trades-table__wrapper {
+  overflow-x: auto;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.trades-table__table {
+  width: 100%;
+  min-width: 680px;
+}
+
+.trades-table__table thead tr {
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.trades-table__table th {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.trades-table__table td {
+  padding: var(--space-3);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-secondary);
+  white-space: nowrap;
+}
+
+.trades-table__table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.trades-table__table tbody tr {
+  transition: background var(--transition-fast);
+}
+
+.trades-table__table tbody tr:hover td {
+  background: var(--bg-elevated);
+}
+
+/* ── Cell types ── */
+.trades-table__asset {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.trades-table__asset-name {
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+}
+
+.trades-table__direction {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-sm);
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.trades-table__direction.long  { background: var(--success-dim);  color: var(--text-success); border: 1px solid var(--success-border); }
+.trades-table__direction.short { background: var(--danger-dim);   color: var(--text-danger);  border: 1px solid var(--danger-border); }
+
+.trades-table__price {
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+}
+
+.trades-table__pnl {
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-semibold);
+}
+
+.trades-table__pnl.positive { color: var(--text-success); }
+.trades-table__pnl.negative { color: var(--text-danger); }
+
+.trades-table__roi.positive { color: var(--text-success); }
+.trades-table__roi.negative { color: var(--text-danger); }
+
+.trades-table__sl { color: var(--text-danger); font-family: var(--font-mono); }
+.trades-table__tp { color: var(--text-success); font-family: var(--font-mono); }
+
+/* ── Source badge ── */
+.trades-table__source {
+  font-size: 9px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-wide);
+  padding: 1px 5px;
+  border-radius: var(--radius-full);
+  margin-left: var(--space-1);
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--text-warning);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.trades-table__source.live {
+  background: rgba(34, 197, 94, 0.1);
+  color: var(--text-success);
+  border-color: rgba(34, 197, 94, 0.25);
+}
+
+/* ── Direction badges (buy/sell from API) ── */
+.trades-table__direction.buy  { background: var(--success-dim); color: var(--text-success); border: 1px solid var(--success-border); }
+.trades-table__direction.sell { background: var(--danger-dim);  color: var(--text-danger);  border: 1px solid var(--danger-border); }
+
+/* ── Status badge ── */
+.trades-table__status-badge {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.trades-table__status-badge.new,
+.trades-table__status-badge.partially_filled { color: var(--text-accent); background: var(--accent-glow); }
+.trades-table__status-badge.filled           { color: var(--text-success); background: var(--success-dim); }
+.trades-table__status-badge.canceled,
+.trades-table__status-badge.cancelled        { color: var(--text-muted); background: var(--bg-tertiary); }
+.trades-table__status-badge.rejected         { color: var(--text-danger); background: var(--danger-dim); }
+
+/* ── Type cell ── */
+.trades-table__type {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-muted);
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+/* ── Time cell ── */
+.trades-table__time {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+
+/* ── Empty state ── */
+.trades-table__empty {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+  padding: var(--space-8) !important;
+}
+
+/* ── Spin animation ── */
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}

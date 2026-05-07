@@ -1,0 +1,184 @@
+.wallet-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-5);
+}
+
+/* ── Status bar ── */
+.wallet-page__status-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-md);
+}
+
+.wallet-page__system-badge {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-full);
+}
+
+.wallet-page__system-badge.ok {
+  color: var(--text-success);
+  background: rgba(34,197,94,0.1);
+}
+
+.wallet-page__system-badge.degraded {
+  color: var(--text-warning);
+  background: rgba(245,158,11,0.1);
+}
+
+.wallet-page__system-msg {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+
+/* ── Grid ── */
+.wallet-page__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+}
+
+/* ── Section ── */
+.wallet-page__section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.wallet-page__section-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-secondary);
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+/* ── Balances list ── */
+.wallet-page__balances,
+.wallet-page__coins,
+.wallet-page__history {
+  max-height: 360px;
+  overflow-y: auto;
+  padding: var(--space-2);
+}
+
+.wallet-page__balance-row,
+.wallet-page__coin-row,
+.wallet-page__history-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  transition: background var(--transition-fast);
+}
+
+.wallet-page__balance-row:hover,
+.wallet-page__coin-row:hover,
+.wallet-page__history-row:hover {
+  background: var(--bg-elevated);
+}
+
+.wallet-page__asset {
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  min-width: 50px;
+}
+
+.wallet-page__free {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.wallet-page__locked {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--text-warning);
+}
+
+.wallet-page__coin-name {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.wallet-page__coin-flags {
+  display: flex;
+  gap: 4px;
+}
+
+.wallet-page__flag {
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.wallet-page__flag.deposit  { color: var(--text-success); background: rgba(34,197,94,0.1); }
+.wallet-page__flag.withdraw { color: var(--text-accent); background: var(--accent-glow); }
+
+/* ── History ── */
+.wallet-page__history-asset {
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  min-width: 50px;
+}
+
+.wallet-page__history-amount {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  flex: 1;
+}
+
+.wallet-page__history-amount.positive { color: var(--text-success); }
+.wallet-page__history-amount.negative { color: var(--text-danger); }
+
+.wallet-page__history-net,
+.wallet-page__history-fee {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+
+.wallet-page__history-time {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+/* ── Placeholder ── */
+.wallet-page__placeholder {
+  padding: var(--space-6);
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+}
+
+/* ── Spin ── */
+.spin { animation: spin 1s linear infinite; color: var(--text-muted); }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+@media (max-width: 900px) {
+  .wallet-page__grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,51 @@
+/* ═══════════════════════════════════════════
+   TRADING IA — TYPOGRAPHY
+═══════════════════════════════════════════ */
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  color: var(--text-primary);
+  letter-spacing: var(--letter-spacing-base);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Numeric values — always monospaced */
+.num,
+.price,
+.pnl,
+.percentage,
+.balance {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  color: var(--text-primary);
+}
+
+/* Labels & Caps */
+.label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Positive / Negative */
+.text-positive { color: var(--text-success); }
+.text-negative { color: var(--text-danger); }
+.text-warning  { color: var(--text-warning); }
+.text-muted    { color: var(--text-muted); }
+.text-secondary { color: var(--text-secondary); }
+.text-accent   { color: var(--text-accent); }

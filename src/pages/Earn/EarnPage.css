@@ -1,0 +1,197 @@
+.earn-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-5);
+}
+
+/* ── Staking row ── */
+.earn-page__staking-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.earn-page__staking-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  position: relative;
+  overflow: hidden;
+}
+
+.earn-page__staking-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+}
+
+.earn-page__staking-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-secondary);
+}
+
+.earn-page__staking-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-sm);
+}
+
+.earn-page__staking-icon.eth {
+  background: rgba(98, 126, 234, 0.2);
+  color: #627eea;
+  border: 1px solid rgba(98, 126, 234, 0.3);
+}
+
+.earn-page__staking-icon.sol {
+  background: rgba(153, 69, 255, 0.2);
+  color: #9945ff;
+  border: 1px solid rgba(153, 69, 255, 0.3);
+}
+
+.earn-page__staking-balance {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+}
+
+.earn-page__staking-sub {
+  font-size: var(--font-size-xs);
+  color: var(--text-success);
+}
+
+.earn-page__staking-redeeming {
+  font-size: var(--font-size-xs);
+  color: var(--text-warning);
+}
+
+/* ── Section grid ── */
+.earn-page__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+/* ── Section ── */
+.earn-page__section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.earn-page__section-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-secondary);
+}
+
+/* ── List ── */
+.earn-page__list {
+  max-height: 320px;
+  overflow-y: auto;
+  padding: var(--space-2);
+}
+
+.earn-page__position-row,
+.earn-page__product-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  transition: background var(--transition-fast);
+  font-size: var(--font-size-sm);
+}
+
+.earn-page__position-row:hover,
+.earn-page__product-row:hover { background: var(--bg-elevated); }
+
+.earn-page__asset {
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  min-width: 50px;
+}
+
+.earn-page__amount {
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.earn-page__apy {
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xs);
+}
+
+.earn-page__apy.positive { color: var(--text-success); }
+
+.earn-page__reward {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--text-accent);
+}
+
+.earn-page__dual-delivery,
+.earn-page__dual-duration,
+.earn-page__target {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+
+.earn-page__product-flags {
+  display: flex;
+  gap: var(--space-1);
+  margin-left: auto;
+}
+
+.earn-page__flag {
+  font-size: 10px;
+  font-weight: var(--font-weight-semibold);
+  padding: 1px 5px;
+  border-radius: var(--radius-full);
+}
+
+.earn-page__flag.buy  { background: rgba(34,197,94,0.1); color: var(--text-success); }
+.earn-page__flag.sold { background: var(--bg-elevated); color: var(--text-muted); }
+
+/* ── Empty ── */
+.earn-page__empty {
+  padding: var(--space-6);
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+}
+
+/* ── Spin ── */
+.spin { animation: spin 1s linear infinite; color: var(--text-muted); }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+@media (max-width: 900px) {
+  .earn-page__staking-row,
+  .earn-page__grid { grid-template-columns: 1fr; }
+}
